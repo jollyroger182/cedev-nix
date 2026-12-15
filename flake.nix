@@ -37,7 +37,17 @@
 
           nativeBuildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ pkgs.undmg ]
             ++ lib.optionals stdenv.hostPlatform.isLinux [ pkgs.autoPatchelfHook ];
-          buildInputs = lib.optionals stdenv.hostPlatform.isLinux [ stdenv.cc.cc.lib ];
+          # Runtime libraries for the bundled ELFs: zlib for ez80-clang and
+          # ez80-link, the rest for the z80 binutils' gdb.
+          buildInputs = lib.optionals stdenv.hostPlatform.isLinux (with pkgs; [
+            stdenv.cc.cc.lib
+            zlib
+            ncurses
+            expat
+            xz
+            mpfr
+            gmp
+          ]);
 
           dontConfigure = true;
           dontBuild = true;
