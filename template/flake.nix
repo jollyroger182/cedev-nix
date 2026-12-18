@@ -27,6 +27,9 @@
             inputsFrom = [ cedev-nix.devShells.${system}.default ];
             packages = [ ];
           };
+          build = pkgs.mkShell {
+            packages = [ cedev-nix.packages.${system}.cedev ];
+          };
         });
     };
 }
